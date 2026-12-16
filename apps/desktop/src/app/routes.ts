@@ -342,7 +342,8 @@ export function syncWorkspaceRoute(pathname: string): void {
 }
 
 /**
- * Navigate to `to`, fronting the workspace pane when it is a page route.
+ * Front the workspace for full pages and explicit New session actions. A
+ * plugin tab can cover the draft even when the router is already at `/`.
  *
  * `syncWorkspaceRoute` covers route CHANGES; this covers the RE-CLICK, the one
  * case it can't see — hitting Capabilities while already on `/capabilities` with a
@@ -353,7 +354,7 @@ export function syncWorkspaceRoute(pathname: string): void {
 export function navigateToWorkspacePage(navigate: NavigateLike, to: string, options?: { replace?: boolean }): void {
   navigate(to, options)
 
-  if (isWorkspacePageRoute(to)) {
+  if (isNewChatRoute(to) || isWorkspacePageRoute(to)) {
     revealWorkspacePane()
   }
 }
